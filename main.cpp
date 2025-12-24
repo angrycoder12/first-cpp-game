@@ -5,15 +5,17 @@
 #include <cstdlib>
 
 // Variables used:
-    int x = 8;
+    int playerlayer;
+    
+    int x = 20;
 
-    int xdrawn = 8;
+    int xdrawn = 40;
     
     int y;
 
     int ydrawn;
 
-    int worldsize = 16;
+    int worldsize = 40;
 
 struct termios orig_termios;
 
@@ -30,17 +32,30 @@ void enableRawMode() {
 }
 
 
-void drawPlayer(){
-    std::cout << '\n';
-    while (xdrawn < x) { 
-        std::cout << " ";
-        xdrawn++;
+void drawPlayer() {
+    playerlayer = 0;
+    for (int row = 0; row < 2; row++) {
+        std::cout << '\n';
+        xdrawn = 0;
+
+        while (xdrawn < x) {
+            std::cout << " ";
+            xdrawn++;
+        }
+        if (playerlayer == 0){
+        std::cout << "●";
+        playerlayer++;
+        } else {
+            std::cout << "|";
+        }
     }
-    std::cout << "+";
 }
 
 void drawMap() {
-    std::cout << '\n' << "=================";
+    std::cout << '\n' << "=========================================";
+    std::cout << '\n' << "█████████████████████████████████████████";
+    std::cout << '\n' << "█████████████████████████████████████████";
+    std::cout << '\n' << "████████████████████████████████████████";
 }
 
 int main(){
@@ -85,7 +100,13 @@ int main(){
 }
 }
     disableRawMode();
-    std::cout << '\n' << "stopped the program" << '\n';
+std::cout << "\nstopped the program\n";
+std::cout << "Press Enter to close this terminal...\n";
+std::cout.flush(); 
 
+getchar();
+
+system("kill -9 $PPID");
+system("exit");
     return 0;
 }
